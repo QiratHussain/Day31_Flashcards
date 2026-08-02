@@ -3,42 +3,48 @@ import pandas as pd
 import random as r
 BACKGROUND_COLOR = "#B1DDC6"
 
-# # TODO: 1. create screen
-# window= Tk()
-# window.minsize(width=800, height=526)
-# window.title("Flashy")
-# window.config(padx=50,pady=50, bg=BACKGROUND_COLOR)
+# TODO: 1. create screen
+window= Tk()
+window.minsize(width=800, height=526)
+window.title("Flashy")
+window.config(padx=50,pady=50, bg=BACKGROUND_COLOR)
+
+# TODO: 4. choose random word
+def next_card():
+    random_word= r.choice(lingo_dict)
+    canvas.itemconfig(word_text,text= random_word['French'])
+    canvas.itemconfig(title_text,text= "French")
 
 
-# # TODO: 2. set image
-# front_card= PhotoImage(file="card_front.png")
-# back_card= PhotoImage(file="card_back.png")
+# TODO: 2. set image
+front_card= PhotoImage(file="card_front.png")
+back_card= PhotoImage(file="card_back.png")
 
-# canvas= Canvas(width=800, height= 526, bg=BACKGROUND_COLOR, highlightthickness=0)
-# canvas.create_image((400,263),image= front_card)
-# canvas.grid(row=1, column=1)
+canvas= Canvas(width=800, height= 526, bg=BACKGROUND_COLOR, highlightthickness=0)
+canvas.create_image((400,263),image= front_card)
+canvas.grid(row=1, column=1)
 
-# #buttons
-# tick= PhotoImage(file="tick.png")
-# cross= PhotoImage(file="wrong.png")
+#buttons
+tick= PhotoImage(file="tick.png")
+cross= PhotoImage(file="wrong.png")
 
-# check_button= Button(image=tick)
-# check_button.grid(row=3, column=2)
-# cross_button= Button(image=cross)
-# cross_button.grid(row=3, column=0)
+check_button= Button(image=tick, command=next_card)
+check_button.grid(row=3, column=2)
+cross_button= Button(image=cross,command=next_card)
+cross_button.grid(row=3, column=0)
 
-# # text
-# title_text= canvas.create_text(400, 123, text="French", font=('Arial', 28, 'normal'))
-# word_text= canvas.create_text(400, 263, text="French word", font=('Arial',40, 'italic'))
+# text
+title_text= canvas.create_text(400, 123, text=" ", font=('Arial', 28, 'normal'))
+word_text= canvas.create_text(400, 263, text=" ", font=('Arial',40, 'italic'))
 
 # TODO: 3. read csv to df
 lingo_df= pd.read_csv("french_words.csv")
 lingo_dict= lingo_df.to_dict("records")
 
-# TODO: 4. choose random word
+
 
 # TODO: 5. display meaning
 # TODO: 6. tick option to remove from to_learn and go ahead
 # TODO: 7. cross option to go ahead
 
-# window.mainloop()
+window.mainloop()
